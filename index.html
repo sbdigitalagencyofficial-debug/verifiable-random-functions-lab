@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifiable Random Functions Lab | Public Verification Explained</title>
+  <meta name="description" content="Explore verifiable randomness with an interactive educational cryptography proof lab, technical notes, and research references including Dodis and Yampolskiy (PKC 2005).">
+  <meta name="theme-color" content="#102136">
+  <link rel="canonical" href="https://sbdigitalagencyofficial-debug.github.io/verifiable-random-functions-lab/">
+  <meta property="og:url" content="https://sbdigitalagencyofficial-debug.github.io/verifiable-random-functions-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verifiable Random Functions Lab">
+  <meta property="og:description" content="An interactive educational lab on public verification, with cryptography research references and a toy proof demonstration.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="frame top-inner"><a class="brand" href="#top" aria-label="VRF Lab home"><span class="mark" aria-hidden="true">VR</span><span>VRF Lab</span></a><nav aria-label="Main navigation"><a href="#lab">Lab</a><a href="#method">How it works</a><a href="#references">Research</a></nav></div></header>
+  <main id="top" class="frame">
+    <section class="intro">
+      <div><p class="eyebrow">INTERACTIVE CRYPTOGRAPHY</p><h1>How can we verify randomness<br class="desk"> without revealing a secret?</h1><p class="lede">Enter a message, generate a toy proof, and verify the result using only public values. Explore the mathematical intuition behind verifiable random functions.</p><a class="button primary" href="#lab">Try the proof lab <span aria-hidden="true">→</span></a></div>
+      <div class="diagram" aria-label="Message, secret key and proof flow"><div class="diagram-row"><span class="node">Message</span><span class="arrow">+</span><span class="node">Secret key</span></div><span class="down">↓</span><div class="node strong">Toy prover</div><span class="down">↓</span><div class="diagram-row"><span class="node">Group output</span><span class="node">Proof</span></div><span class="down">↓</span><div class="node verified">Public verifier</div></div>
+    </section>
+    <aside class="notice" role="note"><strong>Educational model only.</strong> This deliberately insecure small-group proof is not a production VRF, the 2005 construction, or an RFC 9381 implementation. Never use it to protect real data or make random selections.</aside>
+    <section id="lab" class="section"><div class="section-head"><div><p class="eyebrow">LIVE EXPERIMENT</p><h2>Generate and verify a proof</h2></div><span class="pill">Local computation · No data uploaded</span></div>
+      <div class="lab-grid">
+        <div class="panel input-panel"><h3>Prover</h3><p class="muted">The private scalar stays in the prover. A fresh proof nonce is chosen each time.</p><label for="message">Input message</label><textarea id="message" rows="3" maxlength="1024">A public verification experiment</textarea><div class="key-line"><span>Public key</span><code id="key">—</code></div><button id="new-key" type="button" class="button secondary">Generate new toy key</button><button id="prove" type="button" class="button primary full">Generate proof</button></div>
+        <div class="panel result-panel"><h3>Public verifier</h3><p class="muted">Verify the public key, message, group output, and evidence. The verifier receives no private scalar.</p><div class="proof-grid"><div><span>Group output (γ)</span><code id="gamma">—</code></div><div><span>Commitment (a)</span><code id="a">—</code></div><div><span>Commitment (b)</span><code id="b">—</code></div><div><span>Response (s)</span><code id="s">—</code></div></div><div class="digest"><span>Output digest</span><code id="digest">Generate a proof first</code></div><div id="status" class="status idle" aria-live="polite">Awaiting a proof.</div><div class="actions"><button id="verify" type="button" class="button primary" disabled>Verify proof</button><button id="tamper" type="button" class="button secondary" disabled>Tamper with response</button></div></div>
+      </div>
+    </section>
+    <section id="method" class="section"><p class="eyebrow">THE CONCEPT</p><h2>What does the verifier check?</h2><div class="cards"><article class="panel"><h3>1. A consistent output</h3><p>The same secret scalar and message determine the same group value. A new proof can use fresh randomness without changing that value.</p></article><article class="panel"><h3>2. Two linked equations</h3><p>The verifier recomputes a hash challenge and checks that the public key and output are related to the same secret exponent.</p></article><article class="panel"><h3>3. Public evidence</h3><p>Only the message, public key, output and proof are needed to check the two equations. Modify the response to observe a failed verification.</p></article></div><p class="note-text">The small subgroup permits brute force and collisions, so the demonstration does not provide strong security or prove pseudorandomness. <a href="technical-notes.html">Read the technical notes.</a></p></section>
+    <section id="references" class="section research"><div><p class="eyebrow">RESEARCH CONTEXT</p><h2>Original research and specifications</h2><p>Learn how this simplified educational model relates to real VRF research. These sources describe different, rigorous cryptographic constructions.</p></div><div class="reference-list"><article><span>PKC 2005 · Research paper</span><h3>A Verifiable Random Function with Short Proofs and Keys</h3><p>Yevgeniy Dodis and Aleksandr Yampolskiy</p><a href="https://iacr.org/archive/pkc2005/33860420/33860420.pdf" target="_blank" rel="noopener noreferrer">Read the original paper ↗</a></article><article><span>IRTF · Informational RFC · 2023</span><h3>RFC 9381: Verifiable Random Functions (VRFs)</h3><p>Goldberg, Reyzin, Papadopoulos, and Včelák</p><a href="https://www.rfc-editor.org/rfc/rfc9381.html" target="_blank" rel="noopener noreferrer">Read the RFC ↗</a></article></div></section>
+  </main>
+  <footer><div class="frame footer-inner"><div><strong>VRF Lab</strong><p>Published by SB Digital Agency Team. Educational project; not an official project of the cited researchers or SecurityScorecard.</p></div><a href="LICENSE">MIT license</a></div></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
