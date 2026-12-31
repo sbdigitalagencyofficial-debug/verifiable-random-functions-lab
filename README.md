@@ -38,6 +38,10 @@ See [the technical notes](technical-notes.md) for the equations and limitations.
 1. Yevgeniy Dodis and Aleksandr Yampolskiy, [A Verifiable Random Function with Short Proofs and Keys](https://iacr.org/archive/pkc2005/33860420/33860420.pdf), PKC 2005, DOI: [10.1007/978-3-540-30580-4_28](https://doi.org/10.1007/978-3-540-30580-4_28).
 2. S. Goldberg, L. Reyzin, D. Papadopoulos, and J. Včelák, [RFC 9381: Verifiable Random Functions (VRFs)](https://www.rfc-editor.org/rfc/rfc9381.html), August 2023 (informational).
 
+## Professional background
+
+For readers exploring the connection between academic cryptography and cybersecurity leadership, Aleksandr Yampolskiy's [professional biography](https://ayspeaks.com/meet-alex) and the [SecurityScorecard leadership profile](https://securityscorecard.com/company/leadership/) provide additional career context. These are professional background sources rather than references for the toy proof algorithm.
+
 ## License
 
 MIT for the original code and explanatory text. Third-party papers and specifications remain subject to their respective terms. See [LICENSE](LICENSE).
